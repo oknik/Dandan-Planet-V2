@@ -1,0 +1,49 @@
+.orchard { width:91%; max-width:540px; margin:auto; padding:44px 0 35px; }
+.switch,.foot,.answers,.fruit-row,.caption { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; }
+.switch { margin:26px auto 12px; border-radius:26px; background:#b5d8ef; width:260px; padding:4px; }
+.switch view { flex:1; text-align:center; padding:12px 0; border-radius:25px; font-weight:bold; }
+.picked,.next { color:var(--on-primary); background:var(--primary); }
+.equation { text-align:center; font-size:28px; font-weight:bold; padding:10px; }
+.tray { background:#f3f9ff; border:3px solid #b5d8ef; border-radius:22px; padding:9px; min-height:102px; }
+.woven { background:linear-gradient(#fff4d4,#fff0bd); border-color:#f4da99; color:#744420; }
+.over { border-style:dashed; border-color:var(--action); }
+.caption { font-weight:bold; justify-content:space-between; margin:0 5px; }
+.caption text { font-size:14px; }
+.fruit-row { min-height:76px; align-content:center; }
+.apple { font-size:34px; width:20%; text-align:center; line-height:48px; }
+.lifted { opacity:.25; }
+.landed { animation:land .3s ease-out; }
+@keyframes land { from {transform:translateY(-16px) scale(.8);} }
+.ghost { pointer-events:none; position:fixed; transform:translate(-50%,-65%); font-size:50px; z-index:9999; }
+.cue { text-align:center; font-size:17px; font-weight:bold; padding:11px 0; }
+.answers,.foot { margin-top:18px; gap:8px; }
+.number { background:white; border-radius:14px; font-size:23px; font-weight:700; text-align:center; line-height:48px; width:14%; min-width:43px; box-shadow:0 4px #b5d8ef; }
+.try { background:#f3efe5; }
+.correct { background:var(--sun); }
+.foot view { padding:13px 20px; border-radius:26px; font-weight:bold; }
+.foot view:first-child { background:white; }
+
+.orchard { padding-top:var(--nav-space); padding-bottom:var(--egg-space); }
+
+.switch { margin:8px auto 12px; font-size:19px; width:95%; max-width:350px; }
+.foot view { padding:12px 9px; font-size:17px; }
+@media(max-height:740px){ .tray { min-height:76px; padding:6px; } .fruit-row { min-height:56px; } .cue { padding:6px; } .apple { line-height:40px; } }
+
+@media (min-width:600px) {
+ .orchard { max-width:790px; font-size:24px; }
+ .switch { font-size:26px; max-width:490px; }
+ .caption,.cue,.foot view { font-size:24px; }
+ .caption text { font-size:22px; }
+ .equation { font-size:40px; }
+ .tray { padding:14px; }
+ .fruit-row { min-height:112px; }
+ .apple { font-size:52px; line-height:64px; }
+ .number { font-size:36px; line-height:68px; }
+}
+
+.switch { background:#ffffffa8; box-shadow:var(--lift); }
+.tray { box-shadow:var(--lift); border-color:white; }
+.tray:not(.woven) { background:var(--ice); }
+.tray.over { border-color:var(--action); }
+.apple .fruit-art,.ghost .fruit-art { width:1.25em; height:1.15em; vertical-align:middle; pointer-events:none; }
+.number,.foot .next { box-shadow:var(--lift); }

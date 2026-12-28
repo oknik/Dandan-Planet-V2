@@ -1,0 +1,133 @@
+<view class="page" bindtouchstart="markActivity">
+  <view class="topbar">
+    <navigation-bar back="{{true}}"/>
+    <text class="title">家长中心</text>
+    <text class="lock-label" wx:if="{{verified}}" bindtap="lockParentCenter">🔒 锁定</text>
+  </view>
+
+  <view wx:if="{{!verified}}" class="verify-scroll">
+    <view class="verify-card">
+      <image class="planet" src="/utils/art/planet.svg" mode="aspectFit" aria-hidden="true"/>
+      <text class="verify-title">家长验证</text>
+      <text class="verify-description">完成一道小题后即可查看孩子的学习情况</text>
+      <view class="question-box" wx:if="{{challenge}}">
+        <text class="question">{{challenge.question}}</text>
+      </view>
+      <input class="answer-input" placeholder="请输入答案" value="{{challengeAnswer}}" bindinput="onChallengeInput" />
+      <button class="primary-button" bindtap="verifyParent">进入家长中心</button>
+      <button class="link-button" bindtap="loadChallenge">换一道题</button>
+    </view>
+  </view>
+
+  <view wx:if="{{verified}}" class="content">
+    <view class="welcome-card">
+      <view>
+        <text class="welcome-title">{{profile.username}} 的成长记录</text>
+        <text class="welcome-subtitle">陪伴孩子每天进步一点点</text>
+      </view>
+      <image class="house" src="/utils/art/parent.svg" mode="aspectFit" aria-hidden="true"/>
+    </view>
+
+    <view class="summary-grid">
+      <view class="summary-item"><text class="summary-number">{{summary.sessions}}</text><text>学习次数</text></view>
+      <view class="summary-item"><text class="summary-number">{{summary.total_minutes}}</text><text>累计分钟</text></view>
+      <view class="summary-item"><text class="summary-number">{{summary.active_days}}</text><text>活跃天数</text></view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header"><text class="section-title">学习时长</text><button class="small-button" bindtap="exportReport">导出 PDF</button></view>
+      <block wx:for="{{module_times}}" wx:key="study_type">
+        <view class="module-time-row">
+          <view class="module-time-heading"><text>{{item.name}}</text><text>{{item.minutes}} 分钟</text></view>
+          <text class="module-time-meta">{{item.sessions}} 次学习</text>
+        </view>
+      </block>
+      <view class="time-chart-layout">
+        <view class="time-pie-chart">
+          <view class="pie-ring" style="{{pieRingStyle}}">
+            <view class="pie-hole {{pieHasData ? '' : 'pie-hole-empty'}}">
+              <text wx:if="{{!pieHasData}}" class="pie-total-empty">暂无时长</text>
+            </view>
+          </view>
+        </view>
+        <view class="time-legend">
+          <block wx:for="{{timeChartData}}" wx:key="study_type">
+            <view class="legend-row">
+              <view class="legend-dot" style="background: {{item.color}};"></view>
+              <text class="legend-name">{{item.name}}</text>
+              <text class="legend-minutes">{{item.minutes}} 分钟</text>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">成长建议</text>
+      <block wx:for="{{suggestions}}" wx:key="*this">
+        <view class="suggestion"><text class="suggestion-dot">✦</text><text>{{item}}</text></view>
+      </block>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header"><text class="section-title">探索足迹</text><text class="count">最近 {{eventTotal}} 条</text></view>
+      <text class="study-note">点击跟读记录的是播放操作，不采集孩子的声音。</text>
+      <view wx:if="{{!events.length}}" class="empty">画画、选图、点读后，足迹会出现在这里。</view>
+      <view wx:for="{{events}}" wx:key="id" class="log-row">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFit" class="art-thumb"/>
+        <view class="log-main"><text class="log-type">{{item.title}}</text><text class="log-name">{{item.label}}</text></view>
+        <text class="log-date">{{item.time}}</text>
+      </view>
+      <view class="event-turn" wx:if="{{eventPages > 1}}">
+        <button disabled="{{eventPage===1}}" data-step="-1" bindtap="turnEvents">◀ 上一页</button>
+        {{eventPage}} / {{eventPages}}
+        <button disabled="{{eventPage===eventPages}}" data-step="1" bindtap="turnEvents">下一页 ▶</button>
+      </view>
+    </view>
+    <view class="section-card">
+      <view class="section-header"><text class="section-title">最近学习日志</text><text class="count">最近 {{logTotal}} 条</text></view>
+      <text class="study-note">互动时长是估算值。超过 60 秒未触碰页面后暂停计入互动，听故事等静听时间可能低估，限时始终按练习页前台时间计算。</text>
+      <view wx:if="{{!logs.length}}" class="empty">完成学习后，这里会显示日期、内容和时长</view>
+      <block wx:for="{{logs}}" wx:key="id">
+        <view class="log-row">
+          <view class="log-main"><text class="log-name">{{item.content_name}}</text><text class="log-type">{{item.study_type_label}}</text></view>
+          <view class="log-side"><text>{{item.duration_seconds}} 秒</text><text class="log-type" wx:if="{{item.active_seconds != null}}">互动约 {{item.active_seconds}} 秒</text><text class="log-date">{{item.started_at}}</text></view>
+        </view>
+      </block>
+      <view class="event-turn" wx:if="{{logPages > 1}}">
+        <button disabled="{{logPage===1}}" data-step="-1" bindtap="turnLogs">◀ 上一页</button>
+        {{logPage}} / {{logPages}}
+        <button disabled="{{logPage===logPages}}" data-step="1" bindtap="turnLogs">下一页 ▶</button>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">学习管理</text>
+      <view class="form-row"><text class="form-label">每日学习上限（分钟）</text><input class="number-input editable-input" type="number" data-field="daily_limit_minutes" value="{{settings.daily_limit_minutes}}" bindinput="onSettingInput" /></view>
+      <view class="form-row"><text class="form-label">连续学习时长（分钟）</text><input class="number-input editable-input" type="number" data-field="max_continuous_minutes" value="{{settings.max_continuous_minutes}}" bindinput="onSettingInput" /></view>
+      <view class="form-row"><text class="form-label">禁用开始时间</text><picker class="editable-picker" mode="time" data-field="disabled_start" value="{{settings.disabled_start}}" bindchange="onTimeChange"><view class="picker-value">{{settings.disabled_start || '未设置'}}</view></picker></view>
+      <view class="form-row"><text class="form-label">禁用结束时间</text><picker class="editable-picker" mode="time" data-field="disabled_end" value="{{settings.disabled_end}}" bindchange="onTimeChange"><view class="picker-value">{{settings.disabled_end || '未设置'}}</view></picker></view>
+      <text class="study-note">今日已学 {{summary.today_minutes}} 分钟。按北京时间零点重置每日额度。切换科目不重置连续时长，离开练习满 10 分钟后重新计时。禁用时段可跨夜，新账号默认 22:00 至次日 6:00，可以清除。</text>
+      <button class="link-button" bindtap="clearDisabled">清除禁用时段</button>
+      <button class="primary-button compact" bindtap="saveSettings">保存学习设置</button>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">账号和孩子信息</text>
+      <view class="form-row"><text class="form-label">用户名</text><input class="text-input editable-input" data-field="username" value="{{profile.username}}" bindinput="onProfileInput" /></view>
+      <view class="form-row"><text class="form-label">手机号</text><text class="readonly-value">{{profile.phone_number}}</text></view>
+      <view class="form-row"><text class="form-label">孩子性别</text><picker class="editable-picker" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange"><view class="picker-value">{{genderOptions[genderIndex]}}</view></picker></view>
+      <view class="form-row"><text class="form-label">孩子生日</text><picker class="editable-picker" mode="date" value="{{profile.child_birthdate}}" bindchange="onBirthdateChange"><view class="picker-value">{{profile.child_birthdate || '请选择'}}</view></picker></view>
+      <button class="primary-button compact" bindtap="saveProfile" loading="{{saving}}">保存账号信息</button>
+    </view>
+
+    <view class="section-card">
+      <text class="section-title">修改密码</text>
+      <input class="full-input" password="true" placeholder="原密码" data-field="oldPassword" value="{{passwordForm.oldPassword}}" bindinput="onPasswordInput" />
+      <input class="full-input" password="true" placeholder="新密码（至少 6 位）" data-field="newPassword" value="{{passwordForm.newPassword}}" bindinput="onPasswordInput" />
+      <button class="secondary-button" bindtap="savePassword">更新密码</button>
+    </view>
+    <button class="secondary-button" bindtap="forgetDevice">退出此设备的儿童登录</button>
+    <view class="bottom-space"></view>
+  </view>
+</view>

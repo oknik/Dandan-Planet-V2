@@ -1,0 +1,18 @@
+<view class="container">
+  <navigation-bar class="navigation-bar" back="{{true}}"></navigation-bar>
+  <view class="content rules">
+    <view class="title">儿童信息规则</view>
+    <view class="lead">请孩子的监护人阅读。同意后才能注册账号。</view>
+    <view wx:if="{{failed}}" class="state" bindtap="load">↻ 没有加载成功，点这里重试</view>
+    <view wx:elif="{{!version}}" class="state">正在加载…</view>
+    <block wx:else>
+      <view wx:for="{{sections}}" wx:key="title" class="rule">
+        <view class="rule-title">{{item.title}}</view>
+        <text class="rule-body">{{item.body}}</text>
+      </view>
+      <view class="lead">规则版本 {{version}}</view>
+    </block>
+    <button class="btn" disabled="{{!version}}" bindtap="agree">我是监护人，已阅读并同意</button>
+    <button class="decline" bindtap="decline">不同意</button>
+  </view>
+</view>

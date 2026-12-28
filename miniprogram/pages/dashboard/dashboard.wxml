@@ -1,0 +1,36 @@
+<view class="home">
+  <view class="play-title" aria-label="蛋蛋星球"><text>蛋</text><text>蛋</text><text>星</text><text>球</text></view>
+  <view class="profile">
+    <view class="identity" bindtouchstart="onExplore">
+      <view class="portrait"><image class="fallback" src="/utils/art/chick.svg" mode="aspectFit" aria-hidden="true"/><image wx:if="{{userInfo.userAvatar}}" src="{{userInfo.userAvatar}}" mode="aspectFill"/></view>
+      <text class="name">{{userInfo.userName}}</text>
+    </view>
+    <view class="helper">
+      <include src="/utils/egg.wxml"/>
+    </view>
+  </view>
+  <view class="shelf" bindtouchstart="onExplore">
+    <view class="heading"><text>今日探索</text><text class="note">挑一个喜欢的吧</text></view>
+    <view wx:if="{{unavailable}}" class="retry" bindtap="refreshToday">↻ 再找一次</view>
+    <view wx:elif="{{!cards.length}}" class="retry">正在找好玩的…</view>
+    <view wx:else class="row">
+      <view wx:for="{{cards}}" wx:key="kind" class="task t{{index}}" bindtap="goToPage" data-path="{{item.path}}">
+        <text class="badge" wx:if="{{item.done}}">✓</text>
+        <image class="illustration" src="/utils/art/{{item.kind === 'english' ? 'words' : item.kind === 'math' ? 'basket' : item.kind === 'chinese' ? 'pencil' : item.kind}}.svg" mode="aspectFit" aria-hidden="true"/>
+        <text>{{item.name}}</text>
+        <view class="listen" catchtap="listenTask" data-index="{{index}}" aria-label="听任务"><image class="speaker" src="/utils/art/listen.svg" mode="aspectFit" aria-hidden="true"/></view>
+      </view>
+    </view>
+  </view>
+  <view class="heading">自由探索</view>
+  <view class="row grid" bindtouchstart="onExplore">
+    <view wx:for="{{features}}" wx:key="name" class="feature" bindtap="goToPage" data-path="{{item.path}}">
+      <view class="picture"><image class="feature-art" src="/utils/art/{{['book','number','letters','reading','draw','parent'][index]}}.svg" mode="aspectFit" aria-hidden="true"/></view>
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+  <view class="gallery" bindtouchstart="onExplore" bindtap="goToPage" data-path="draw/gallery/gallery">
+    <view><image class="mini-planet" src="/utils/art/planet.svg" mode="aspectFit" aria-hidden="true"/>我的作品星球</view><text>看画去　›</text>
+  </view>
+
+</view>

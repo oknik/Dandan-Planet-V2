@@ -1,0 +1,13 @@
+<view class="shelf" bindtouchstart="onExplore">
+<navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+<view class="play-title" aria-label="学单词"><text>学</text><text>单</text><text>词</text><image class="title-art" src="/utils/art/words.svg" mode="aspectFit" aria-hidden="true"/></view>
+<view class="tabs">
+  <view wx:for="{{tabs}}" wx:key="name" class="tab {{index===selected?'picked':''}}" bindtap="chooseShelf" data-index="{{index}}"><text>{{item.icon}}</text>{{item.name}}</view>
+</view>
+ <view class="tiles {{groups[selected].items.length===4 ? 'pairs' : ''}}"><navigator wx:for="{{groups[selected].items}}" wx:key="theme" class="tile" url="/pages/English/word-learning/word-learning?theme={{item.theme}}">
+ <view class="icon">{{item.icon}}</view>{{item.name}}<view class="detail">{{item.label}}</view>
+ </navigator></view>
+<view class="basis" bindtap="basis">👨‍👩‍👧 给家长 ⓘ</view>
+<view class="credit">部分插图来自 Twemoji · CC BY 4.0</view>
+</view>
+<include src="/utils/egg.wxml"/>

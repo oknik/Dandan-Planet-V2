@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/consent/consent",
+    "pages/login/register/register",
+    "pages/login/retrieve/retrieve",
+    "pages/dashboard/dashboard",
+    "pages/rest/rest",
+    "pages/selfCenter/selfCenter"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/math",
+      "pages": [
+        "select/select",
+        "number/number",
+        "detail/detail",
+        "compare/compare",
+        "count/count",
+        "basket/basket",
+        "caculate/caculate"
+      ]
+    },
+    {
+      "root": "pages/Chinese",
+      "pages": [
+        "select/select",
+        "pinyin/pinyin",
+        "hanzi-select/hanzi-select",
+        "hanzi-page/hanzi-page",
+        "hanzi-learn/hanzi-learn"
+      ]
+    },
+    {
+      "root": "pages/English",
+      "pages": [
+        "select/select",
+        "letter-select/letter-select",
+        "letter-detail/letter-detail",
+        "word-select/word-select",
+        "word-learning/word-learning"
+      ]
+    },
+    {
+      "root": "pages/read",
+      "pages": [
+        "select/select",
+        "detail/detail"
+      ]
+    },
+    {
+      "root": "pages/draw",
+      "pages": [
+        "draw",
+        "gallery/gallery"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "renderer": "webview",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredMiniprogramVersion": "2.29.2"
+}

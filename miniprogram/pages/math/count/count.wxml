@@ -1,0 +1,17 @@
+<view class="count-room" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#173d43"/>
+  <view class="play-title" aria-label="数一数"><text>数</text><text>一</text><text>数</text><image class="title-art" src="/utils/art/count.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <text class="count-title">{{card.name}}</text>
+  <view class="tiles">
+    <view wx:for="{{marks}}" wx:key="index" class="tile {{item ? 'counted' : ''}} {{!item && misses >= 2 ? 'egg-target' : ''}}" data-i="{{index}}" bindtap="mark">
+      <image wx:if="{{card.src}}" src="{{card.src}}" mode="aspectFit"/><image wx:else src="/utils/art/chick.svg" mode="aspectFit" aria-label="小鸡"/><text wx:if="{{item}}">{{item}}</text>
+    </view>
+  </view>
+  <view class="digits">
+    <view wx:for="{{choices}}" wx:key="*this" class="digit {{(misses >= 3 || solved) && item === marks.length ? 'answer' : ''}}" bindtap="answer" data-n="{{item}}">{{item}}</view>
+  </view>
+  <text class="result">{{solved ? '★ 数对啦！' : total===marks.length ? '都点到了！说说总数，或选数字' : '点一点，有几个？'}}</text>
+  <view class="digits"><button bindtap="again">↻ 再来一次</button></view>
+  <view class="easier"><text bindtap="easier">🌱 简单一点</text>　<text bindtap="chooseRange">🎯 选范围</text></view>
+</view>
+<include src="/utils/egg.wxml"/>

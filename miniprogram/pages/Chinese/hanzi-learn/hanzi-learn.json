@@ -1,0 +1,7 @@
+{
+  "renderer": "webview",
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "hanzi-writer-view": "/miniprogram_npm/hanzi-writer-miniprogram/hanzi-writer-view"
+  }
+}

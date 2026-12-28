@@ -1,0 +1,21 @@
+<view class="garden English" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="英语梦工厂"><text>英</text><text>语</text><text>梦</text><text>工</text><text>厂</text></view>
+  <view class="entry sky" bindtap="onLetter" hover-class="pressed" aria-role="button">
+    <image class="art" src="/utils/art/letters.svg" mode="aspectFit" aria-hidden="true"/>
+    <view class="copy">
+      <view class="name">学字母</view>
+      <view class="note">听读和书写 Aa Bb Cc</view>
+      <view class="go" aria-hidden="true"></view>
+    </view>
+  </view>
+  <view class="entry peach" bindtap="onWord" hover-class="pressed" aria-role="button">
+    <image class="art" src="/utils/art/words.svg" mode="aspectFit" aria-hidden="true"/>
+    <view class="copy">
+      <view class="name">学单词</view>
+      <view class="note">看图说英语</view>
+      <view class="go" aria-hidden="true"></view>
+    </view>
+  </view>
+</view>
+<include src="/utils/egg.wxml"/>

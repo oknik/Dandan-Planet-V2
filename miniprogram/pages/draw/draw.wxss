@@ -1,0 +1,207 @@
+ .container {
+    display: flex;
+    height: 100vh;
+    justify-content: flex-start;
+
+    padding-top: 50px;
+  }
+
+  .navigation-bar {
+    width: 95%;
+  }
+
+  .title {
+    margin-top: -10px;
+  }
+
+ .title-img {
+    width: 400px;
+    height: 100px;
+  }
+
+  .draw-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+  .canvas-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+  }
+
+  .toolbar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      margin-left: 20px;
+      margin-top: 10px;
+      height: 100%;
+  }
+
+  .pencil-button,
+  .clear-button,
+  .submit-button {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 15px;
+  }
+
+  .learn-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+  .model-container,
+  .content-container {
+      flex: 1;
+      padding: 10px;
+  }
+
+  .question-img,
+  .character-img {
+      width: 300px;
+      height: 300px;
+  }
+
+  .chinese-container {
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+/* 中文文本样式 */
+.chinese-content {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* 英文容器样式 */
+.english-container {
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* 英文文本样式 */
+.english-content {
+    font-size: 24px;
+    font-weight: bold;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #555; /* 中灰色字体 */
+}
+
+@media (max-width: 600px) {
+  .title-img {
+    width: 78vw;
+    height: 68px;
+  }
+
+  .draw-container {
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .toolbar {
+    margin-left: 12px;
+    margin-top: 0;
+  }
+
+  .pencil-button,
+  .clear-button,
+  .submit-button {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 10px;
+  }
+
+  .learn-container {
+    width: 92vw;
+    margin-top: 12px;
+  }
+
+  .question-img,
+  .character-img {
+    width: 145px;
+    height: 145px;
+  }
+
+  .chinese-content,
+  .english-content {
+    font-size: 20px;
+  }
+}
+
+.container { height: auto; min-height: 100vh; padding-bottom: 24px; box-sizing: border-box; }
+.guess-panel { margin-top: 10px; width: 92%; max-width: 530px; text-align: center; color: var(--ink); }
+.guess-title { font-size: 18px; font-weight: 700; }
+.guess-grid { display: flex; justify-content: space-between; margin: 9px 0; }
+.guess-card { width: 31%; background: white; border-radius: 17px; padding: 6px 0; box-shadow: 0 4px #b5d8ef; font-size: 16px; }
+.guess-card image { display:block; width:100%; height:24vw; max-height:132px; }
+.guess-card:active { transform: scale(.95); }
+.keep-drawing { color: #694316; background: #ffedb4; font-size: 17px; border-radius: 24px; margin-top: 14px; }
+
+.art-tools { width:94%; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px; }
+.art-tools view { padding:11px 9px; border-radius:18px; color:var(--ink); background:#fffefa; font-size:15px; font-weight:bold; }
+.palette,.ideas { display:flex; justify-content:space-around; align-items:center; width:92%; max-width:430px; margin:12px auto; color:var(--ink); }
+.swatch { width:36px; height:36px; border-radius:50%; border:3px solid white; }
+.swatch.selected { box-shadow:0 0 0 3px var(--ink); }
+.ideas text { padding:9px; background:#fff6d9; border-radius:18px; }
+.art-tools .undo { background:#dfedff; }
+.art-tools view:active { background:#ffe29c; }
+
+.title-img { width:64vw; max-width:280px; height:64px; border-radius:18px; display:block; }
+.toolbar { justify-content:center; gap:10px; }
+.toolbar view { width:64px; height:auto; padding:5px 0; margin:0; border-radius:16px; background:white; text-align:center; font-size:15px; }
+.toolbar image { width:36px; height:36px; display:block; margin:0 auto 2px; border-radius:12px; }
+.learn-container { width:92%; max-width:500px; }
+.question-img { width:100%; height:36vw; max-height:155px; display:block; border-radius:18px; }
+.content-container { min-width:0; overflow-wrap:anywhere; }
+
+.container { padding-top:var(--nav-space); padding-bottom:var(--egg-space); }
+
+.toolbar image { width:42px; height:42px; }
+.toolbar view,.ideas text,.art-tools view,.guess-card { font-size:18px; }
+.swatch { width:40px; height:40px; }
+@media(max-height:750px){.title-img { height:46px; } .palette,.ideas { margin:7px auto; } .toolbar view { padding:2px 0; } }
+
+.ideas { width:98%; gap:5px; margin:4px auto; }
+.ideas text { padding:10px 7px; white-space:nowrap; font-size:clamp(16px,4.6vw,18px); }
+.title .play-title { margin-bottom:0; }
+@media(max-width:599px){
+ .container { padding-bottom:56px; }
+ .draw-container { margin-top:6px; }
+ .palette { margin:10px auto; }
+ .learn-container { margin-top:4px; }
+ .question-img { height:min(31vw,14vh); }
+ .content-container { padding:4px; }
+ .chinese-container,.english-container { padding:7px; }
+}
+
+@media (min-width:600px) {
+ .palette,.ideas,.guess-panel,.learn-container { max-width:680px; }
+ .swatch { width:62px; height:62px; }
+ .toolbar { gap:18px; }
+ .toolbar view { width:100px; padding:10px 0; font-size:24px; }
+ .toolbar image { width:64px; height:64px; }
+ .ideas text,.art-tools view,.guess-card,.keep-drawing,.chinese-content,.english-content { font-size:24px; }
+ .guess-card image { max-height:168px; }
+ .guess-title { font-size:27px; }
+}
+
+.canvas-container { box-shadow:0 0 0 4px white,var(--lift); }
+.toolbar view,.ideas text,.art-tools view,.guess-card,.keep-drawing { box-shadow:var(--rim); color:var(--ink); }
+.toolbar .pencil-button { background:var(--sky); }
+.toolbar .clear-button { background:var(--vanilla); }
+.toolbar .submit-button { background:var(--butter); }
+.title .title-img { max-width:88vw; display:block; margin:auto; }
+.guess-panel { background:var(--ice); border-radius:28px; }

@@ -1,0 +1,21 @@
+<view class="garden Chinese" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="语文童话镇"><text>语</text><text>文</text><text>童</text><text>话</text><text>镇</text></view>
+  <view class="entry peach" bindtap="onPinyin" hover-class="pressed" aria-role="button">
+    <image class="art" src="/utils/art/sound.svg" mode="aspectFit" aria-hidden="true"/>
+    <view class="copy">
+      <view class="name">拼音探险岛</view>
+      <view class="note">听一听，跟着读</view>
+      <view class="go" aria-hidden="true"></view>
+    </view>
+  </view>
+  <view class="entry mint" bindtap="onHanzi" hover-class="pressed" aria-role="button">
+    <image class="art" src="/utils/art/book.svg" mode="aspectFit" aria-hidden="true"/>
+    <view class="copy">
+      <view class="name">学汉字</view>
+      <view class="note">看图认字，动手写一写</view>
+      <view class="go" aria-hidden="true"></view>
+    </view>
+  </view>
+</view>
+<include src="/utils/egg.wxml"/>

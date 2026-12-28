@@ -1,0 +1,16 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="跟着写一写"><text>跟</text><text>着</text><text>写</text><text>一</text><text>写</text><image class="title-art" src="/utils/art/pencil.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="lesson" data-type="letter" bindtap="playAudio">{{letter}} 🔊</view>
+  <view class="lesson" data-type="word" bindtap="playAudio">{{picture}} {{word}} 🔊</view>
+  <canvas 
+      id="myCanvas" 
+      type="2d" disable-scroll="{{true}}" 
+      style="border: 0px solid; width: 88vw; height: 32vw; max-width:600px; max-height:219px;" 
+      bindtouchstart="handleTouchStart" 
+      bindtouchmove="handleTouchMove" 
+      bindtouchend="handleTouchEnd"
+    ></canvas> 
+  <button bindtap="clearCanvas">🧽 擦掉重写</button>
+</view>
+<include src="/utils/egg.wxml"/>

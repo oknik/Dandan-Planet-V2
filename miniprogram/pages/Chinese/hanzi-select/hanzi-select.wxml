@@ -1,0 +1,16 @@
+<view class="shelf" bindtouchstart="onExplore">
+<navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+<view class="play-title" aria-label="学汉字"><text>学</text><text>汉</text><text>字</text><image class="title-art" src="/utils/art/book.svg" mode="aspectFit" aria-hidden="true"/></view>
+<view class="topic-picks">
+  <view wx:for="{{topics}}" wx:key="title" class="tab {{index===selected?'picked':''}}" bindtap="selectTopic" data-index="{{index}}" aria-label="{{item.title}}">{{item.icon}}</view>
+</view>
+<view class="topic">
+ <image wx:if="{{topics[selected].cover}}" class="cover" mode="aspectFit" src="{{pictures[topics[selected].cover]}}" bindtap="prompt" data-text="{{topics[selected].ask}}"/>
+ <view class="topic-title" bindtap="prompt" data-text="{{topics[selected].ask}}">{{topics[selected].title}}　🔊</view>
+ <view class="detail">{{topics[selected].ask}}</view>
+ <view class="cards"><navigator class="card" wx:for="{{topics[selected].chars}}" wx:key="*this" url="/pages/Chinese/hanzi-learn/hanzi-learn?character={{item}}">{{item}}</navigator></view>
+</view>
+<view class="tabs"><navigator class="tab" wx:for="{{sets}}" wx:key="*this" url="/pages/Chinese/hanzi-page/hanzi-page?level={{item}}">{{index===0?'📕':index===1?'📗':'📘'}} 第{{index+1}}册</navigator></view>
+<view class="basis" bindtap="basis">👨‍👩‍👧 给家长 ⓘ</view>
+</view>
+<include src="/utils/egg.wxml"/>

@@ -1,0 +1,45 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="悦读绘本园"><text>悦</text><text>读</text><text>绘</text><text>本</text><text>园</text><image class="title-art" src="/utils/art/reading.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="tabs">
+    <view wx:for="{{shelves}}" wx:key="title" class="tab {{index===selected?'picked':''}}" bindtap="chooseShelf" data-index="{{index}}">{{item.title}}</view>
+  </view>
+  <block wx:if="{{selected===1}}">
+    <view class="levels series">
+      <view wx:for="{{groups}}" wx:key="level" class="{{seriesIndex===index?'active-level':''}}" data-index="{{index}}" bindtap="chooseSeries">L{{item.level}} {{item.label}}</view>
+    </view>
+    <view class="collection">{{groups[seriesIndex].title}} · {{groups[seriesIndex].books.length}} 本</view>
+    <view class="tiles fox">
+      <navigator wx:for="{{groups[seriesIndex].books}}" wx:key="id" class="tile book" url="/pages/read/detail/detail?id={{item.id}}">
+        <image wx:if="{{item.url}}" src="{{item.url}}" mode="widthFix"/>
+        <view class="meta">第 {{index+1}} 集 · {{item.count}} 页</view>
+        <view>{{item.name}}</view>
+        <view class="detail">{{item.zh}}</view>
+      </navigator>
+    </view>
+  </block>
+  <block wx:if="{{selected===0}}">
+    <view class="collection">Storybooks Canada · 中英双语朗读</view>
+    <view class="levels">
+      <view wx:for="{{levels}}" wx:key="*this" class="{{level===index?'active-level':''}}" bindtap="chooseLevel" data-level="{{index}}">{{item}}</view>
+    </view>
+  </block>
+  <view wx:if="{{selected===0}}" class="tiles">
+    <block wx:for="{{shelves[selected].books}}" wx:key="id">
+      <navigator wx:if="{{!level || level===item.level}}" class="tile book" url="/pages/read/detail/detail?id={{item.id}}">
+        <image wx:if="{{item.url}}" data-group="{{selected}}" data-index="{{index}}" binderror="coverFailed" mode="widthFix" src="{{item.url}}"/>
+        <view wx:else class="icon">{{item.cover}}</view>
+        <view class="meta">L{{item.level}} · {{item.note}}</view>
+        <view>{{item.name}}</view>
+        <view class="detail">{{item.zh}}</view>
+      </navigator>
+    </block>
+  </view>
+  <view class="libraries">
+    <view wx:for="{{libraries}}" wx:key="url" class="library" bindtap="openLibrary" data-index="{{index}}">
+      <view>{{item.name}} ↗</view>{{item.label}} · 官网
+    </view>
+  </view>
+  <view class="basis" bindtap="basis">👨‍👩‍👧 给家长 ⓘ</view>
+</view>
+<include src="/utils/egg.wxml"/>

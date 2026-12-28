@@ -1,0 +1,11 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="拼音探险岛"><text>拼</text><text>音</text><text>探</text><text>险</text><text>岛</text><image class="title-art" src="/utils/art/sound.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="tabs">
+    <view wx:for="{{groups}}" wx:key="title" class="tab {{groupIndex===index?'picked':''}}" bindtap="pickGroup" data-index="{{index}}">{{index===0?'🗣️ a o e':'👄 b p m'}} · {{item.title}}</view>
+  </view>
+  <view class="cards">
+    <view wx:for="{{groups[groupIndex].items}}" wx:key="key" class="card {{active === item.key ? 'active' : ''}}" data-text="{{item.key}}" bindtap="playAudio">{{item.label}}</view>
+  </view>
+</view>
+<include src="/utils/egg.wxml"/>

@@ -1,0 +1,36 @@
+<view class="orchard" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#254d40"/>
+  <view class="play-title" aria-label="搬苹果"><text>搬</text><text>苹</text><text>果</text><image class="title-art" src="/utils/art/basket.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="switch">
+    <view class="{{adding ? 'picked' : ''}}" bindtap="switchMode" data-op="+">＋ 放进去</view>
+    <view class="{{!adding ? 'picked' : ''}}" bindtap="switchMode" data-op="-">－ 拿出来</view>
+  </view>
+  <view class="caption"><view bindtap="instruct">🔊 听任务</view><view bindtap="toggleEquation">{{showEquation ? "收起算式" : "看算式"}}</view></view>
+  <view wx:if="{{showEquation}}" class="equation" bindtap="instruct">{{num1}} {{operator}} {{num2}} = {{solved ? answer : '?' }}　🔊</view>
+  <view class="tray {{!adding ? 'woven' : ''}}">
+    <view class="caption">{{adding ? '🍃 树下' : '🧺 篮子里'}}<text>{{adding ? "放进" : "拿出"}} {{num2}} 个 · 已搬 {{moves}}</text></view>
+    <view class="fruit-row">
+      <block wx:for="{{apples}}" wx:key="id">
+        <view wx:if="{{item.inside !== adding}}" data-id="{{item.id}}" class="apple {{floating && floating.id === item.id ? 'lifted' : ''}} {{guideGlow && moves < num2 ? 'egg-target' : ''}}" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="cancelDrag"><image class="fruit-art" src="/utils/art/apple.svg" mode="aspectFit" aria-hidden="true"/></view>
+      </block>
+      <text wx:if="{{adding && moves === num2}}">都放好啦</text>
+      <text wx:if="{{!adding && moves === num1}}">空篮子</text>
+    </view>
+  </view>
+  <view class="cue">{{moves === num2 ? '数一数篮子里有几个？' : adding ? '↓  点一下，或拖进篮子' : '↓  拿出苹果，放到桌上'}}</view>
+  <view id="destination" class="tray {{adding ? 'woven' : ''}} {{floating ? 'over' : ''}}">
+    <view class="caption">{{adding ? '🧺 篮子里' : '🍽 桌子上'}}</view>
+    <view class="fruit-row">
+      <block wx:for="{{apples}}" wx:key="id">
+        <view wx:if="{{item.inside === adding}}" class="apple {{item.moved ? 'landed' : ''}}"><image class="fruit-art" src="/utils/art/apple.svg" mode="aspectFit" aria-hidden="true"/></view>
+      </block>
+      <text wx:if="{{!adding && !moves}}">放在这里</text>
+    </view>
+  </view>
+  <view class="answers" wx:if="{{moves === num2}}">
+    <view wx:for="{{digits}}" wx:key="*this" bindtap="answerTap" data-value="{{item}}" class="number {{item === answer && (misses >= 3 || solved) ? 'correct' : ''}} {{wrong === item ? 'try' : ''}}">{{item}}</view>
+  </view>
+  <view class="foot"><view bindtap="easier">🌱 简单一点</view><view bindtap="chooseRange">选范围</view><view class="next" bindtap="onNext">{{solved ? '★ 下一题' : '↻ 换一道'}}</view></view>
+</view>
+<view wx:if="{{floating}}" class="ghost" style="left:{{floating.x}}px;top:{{floating.y}}px"><image class="fruit-art" src="/utils/art/apple.svg" mode="aspectFit" aria-hidden="true"/></view>
+<include src="/utils/egg.wxml"/>

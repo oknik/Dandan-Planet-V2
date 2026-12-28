@@ -1,0 +1,9 @@
+@import "../../../utils/shelf.wxss";
+.card { font-size:38px; }
+
+.cards { grid-template-columns:repeat(3,1fr); gap:12px; }
+.card { font-size:40px; padding:8px 0; }
+.dots { display:grid; grid-template-columns:repeat(3,1fr); width:45px; height:42px; margin:2px auto; color:#e9823d; font-size:15px; line-height:14px; }
+.card:first-child { grid-column:1 / -1; }
+.card:first-child .dots { display:none; }
+@media(min-width:560px){ .cards { grid-template-columns:repeat(5,1fr); } .card:first-child { grid-column:auto; } }

@@ -1,0 +1,9 @@
+@import "../../../utils/account.wxss";
+
+.rules { width:100%; max-width:560px; }
+.lead { font-size:14px; color:var(--muted); margin-bottom:14px; }
+.state { padding:32px 0; text-align:center; font-size:16px; }
+.rule { margin-bottom:16px; }
+.rule-title { font-size:16px; font-weight:700; margin-bottom:4px; }
+.rule-body { font-size:15px; line-height:1.6; }
+.decline { margin-top:12px; background:transparent; color:var(--ink); font-size:16px; }

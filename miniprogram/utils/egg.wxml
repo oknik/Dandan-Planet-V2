@@ -1,0 +1,9 @@
+<view class="egg-anchor">
+  <view class="egg-talk" wx:if="{{guideText || guideGreeting}}" bindtap="askEgg">{{guideText || guideGreeting}}</view>
+  <view class="egg-tap {{guideGlow ? 'egg-glow' : ''}} egg-{{guideMode}}" bindtap="askEgg" aria-role="button" aria-label="蛋蛋帮帮我">
+    <view class="egg-shell"><view class="egg-face"><view></view></view></view>
+    <text class="egg-mark">{{guideMode === 'sleep' ? 'Z' : guideMode === 'retry' ? '↻' : guideMode === 'good' ? '★' : '?'}}</text>
+  </view>
+</view>
+
+<view wx:if="{{retryImage}}" class="art-retry" bindtap="retryPicture">↻ 再加载图片</view>

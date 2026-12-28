@@ -1,0 +1,18 @@
+@import "../../../utils/shelf.wxss";
+.tiles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.tile { font-size:20px; min-height:92px; padding:8px 2px; }
+.icon { font-size:clamp(40px,6vh,64px); margin:0; }
+@media(max-height:750px) { .detail { display:none; } }
+
+
+.tiles.pairs { grid-template-columns:repeat(2,1fr); } .pairs .icon { font-size:58px; }
+
+@media (min-width:600px) {
+  .shelf .tiles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .shelf .tiles.pairs { grid-template-columns:repeat(2,1fr); }
+  .shelf .tile { padding:14px 4px; }
+  .shelf .icon { font-size:min(7vh,82px); }
+  .shelf .pairs .icon { font-size:96px; }
+}
+
+.credit { text-align:center; font-size:14px; color:var(--navy); }

@@ -1,0 +1,16 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="跟着写一写"><text>跟</text><text>着</text><text>写</text><text>一</text><text>写</text><image class="title-art" src="/utils/art/pencil.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="lesson" bindtap="playNumberAudio">{{digit}} 🔊<view><image wx:for="{{digit}}" wx:key="index" class="counter" src="/utils/art/apple.svg" mode="aspectFit" aria-label="苹果"/></view></view>
+  <view class="section" bindtap="playDetailAudio">🔊 听一听数字 {{digit}}</view>
+  <canvas 
+        id="myCanvas" 
+        type="2d" disable-scroll="{{true}}" 
+        style="border: 1px solid; width: 70vw; height: 70vw; max-width:400px; max-height:400px;" 
+        bindtouchstart="handleTouchStart" 
+        bindtouchmove="handleTouchMove" 
+        bindtouchend="handleTouchEnd"
+        ></canvas> 
+  <button bindtap="clearCanvas">🧽 擦掉重写</button>
+</view>
+<include src="/utils/egg.wxml"/>

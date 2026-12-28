@@ -1,0 +1,7 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="学字母"><text>学</text><text>字</text><text>母</text><image class="title-art" src="/utils/art/letters.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="cards"><view class="card" wx:for="{{lettersForCurrentPage}}" wx:key="letter" bindtap="onLetterClick" data-letter="{{item.letter}}"><view class="letter-icon">{{item.icon}}</view>{{item.letter}}</view></view>
+  <view class="turn"><button disabled="{{currentPage===1}}" bindtap="prevPage">◀ 上一页</button>{{currentPage}} / {{totalPages}}<button disabled="{{currentPage===totalPages}}" bindtap="nextPage">下一页 ▶</button></view>
+</view>
+<include src="/utils/egg.wxml"/>

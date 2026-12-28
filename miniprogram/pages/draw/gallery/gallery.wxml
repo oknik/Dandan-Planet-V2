@@ -1,0 +1,36 @@
+<view class="studio" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#254065"/>
+  <view class="play-title" aria-label="我的作品星球"><text>我</text><text>的</text><text>作</text><text>品</text><text>星</text><text>球</text><image class="title-art" src="/utils/art/planet.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view wx:if="{{failed}}" class="paper" bindtap="retry">↻ 再找一次</view>
+  <view wx:elif="{{busy}}" class="paper">正在打开画册…</view>
+  <view wx:elif="{{loaded && !items.length}}" class="paper">
+    <image class="art" src="/utils/art/draw.svg" mode="aspectFit" aria-hidden="true"/>画好后提交，作品就会出现在这里。
+    <button bindtap="draw">去画一幅</button>
+  </view>
+  <block wx:else>
+    <view class="grid">
+      <view class="piece" wx:for="{{items}}" wx:key="id" bindtap="open" data-index="{{index}}">
+        <image src="{{item.image}}" mode="aspectFit"/>
+        <text>{{item.cn || '我的创作'}}</text>
+        <text class="day">{{item.day}}</text>
+      </view>
+    </view>
+    <view class="actions">
+      <button wx:if="{{previous.length}}" bindtap="newer">‹ 新一点</button>
+      <button wx:if="{{next}}" bindtap="older">早一点 ›</button>
+    </view>
+  </block>
+  <view class="shade" wx:if="{{selected}}" bindtap="close">
+    <view class="paper" catchtap="stay">
+      <image class="big" mode="aspectFit" src="{{selected.image}}"/>
+      <view>{{selected.cn || '我的创作'}}　{{selected.en}}</view>
+      <view class="actions">
+        <button wx:if="{{selected.cn}}" bindtap="listen">🔊 听听</button>
+        <button bindtap="count">123 数数</button>
+        <button bindtap="draw">🎨 再画</button>
+      </view>
+      <view class="close" bindtap="close">回画册</view>
+    </view>
+  </view>
+</view>
+<include src="/utils/egg.wxml"/>

@@ -1,0 +1,7 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="汉字小书"><text>汉</text><text>字</text><text>小</text><text>书</text><image class="title-art" src="/utils/art/book.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="cards"><view class="card" wx:for="{{currentCharacters}}" wx:key="*this" data-character="{{item}}" bindtap="onCharacterClick">{{item}}</view></view>
+  <view class="turn"><button disabled="{{currentPage===1}}" bindtap="prevPage">◀ 上一页</button>{{currentPage}} / {{totalPages}}<button disabled="{{currentPage===totalPages}}" bindtap="nextPage">下一页 ▶</button></view>
+</view>
+<include src="/utils/egg.wxml"/>

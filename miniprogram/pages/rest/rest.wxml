@@ -1,0 +1,15 @@
+<view class="night">
+  <text class="stars">✦　　 ☾　　✧</text>
+  <view class="egg-shell" bindtap="listen"><view class="egg-face"><view/></view></view>
+  <text class="headline">{{retry ? '再试一下吧' : '蛋蛋休息站'}}</text>
+  <text class="message" bindtap="listen">{{message}} 🔊</text>
+  <view wx:if="{{recap && (recap.drawing || recap.read || recap.replay)}}" class="recap">
+    <text>今天的探索</text>
+    <text wx:if="{{recap.drawing}}">🎨 提交了 {{recap.drawing}} 次画作</text>
+    <text wx:if="{{recap.read}}">📚 点读绘本 {{recap.read}} 次</text>
+    <text wx:if="{{recap.replay}}">🔊 点击跟读 {{recap.replay}} 次</text>
+  </view>
+  <button wx:if="{{retry}}" loading="{{checking}}" bindtap="retryNow">↻ 再连一次</button>
+  <button wx:else bindtap="home">⌂ 回到星球</button>
+  <text class="parent" bindtap="parent">家长中心</text>
+</view>

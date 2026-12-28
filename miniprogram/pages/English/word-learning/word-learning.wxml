@@ -1,0 +1,23 @@
+<view class="words" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}"/>
+  <view class="label">{{topic.icon}} {{topic.name}} · {{topic.label}}</view>
+  <view class="flashcard">
+    <view class="art {{guideGlow ? 'egg-target' : ''}}" bindtap="playAudio" bindtouchstart="touchStart" bindtouchend="touchEnd" aria-label="听英文和中文">
+      <image wx:if="{{!reloadImages}}" mode="aspectFit" src="{{currentWord.wordUrl}}" binderror="imageFailed"/>
+      <view class="sound">🔊</view>
+    </view>
+    <view class="word" bindtap="playAudio" data-lang="en">{{currentWord.word}}</view>
+    <view class="meaning" bindtap="playAudio" data-lang="zh">{{currentWord.cn}}</view>
+    <view class="listen">
+      <button data-lang="en" bindtap="playAudio">🔊 听英文</button>
+      <button data-lang="zh" bindtap="playAudio">🔊 听中文</button>
+    </view>
+  </view>
+  <view class="pagination">
+    <button disabled="{{currentPage===1}}" bindtap="prevPage">◀ 上一张</button>
+    {{currentPage}} / {{totalPages}}
+    <button disabled="{{currentPage===totalPages}}" bindtap="nextPage">下一张 ▶</button>
+  </view>
+  <view class="game" bindtap="playGame">🙌 听一听，做一做 <view>{{topic.game}}</view></view>
+</view>
+<include src="/utils/egg.wxml"/>

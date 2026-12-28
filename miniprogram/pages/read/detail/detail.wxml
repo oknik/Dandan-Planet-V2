@@ -1,0 +1,41 @@
+<view class="reader" bindtouchstart="onExplore">
+ <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+ <view class="name" bindtap="playTitleAudio">{{bookName}} 🔊</view>
+ <swiper current="{{index}}" bindchange="turn" class="spread {{fox ? 'fox-page' : ''}}">
+  <swiper-item wx:for="{{pages}}" wx:key="id" bindtap="playAudio">
+   <view wx:if="{{failedPages[index] || reloadImages}}" class="listen-page">🎧 {{bookName}} · 第 {{index+1}} 页<view>点这里听故事</view></view>
+   <image wx:elif="{{item.url}}" data-sheet="{{index}}" mode="aspectFit" src="{{item.url}}" binderror="sheetFailed"/>
+  </swiper-item>
+ </swiper>
+ <view wx:if="{{source}}" class="parallel">
+   <view class="sentence" bindtap="playAudio">{{pages[index].line}}</view>
+   <view wx:if="{{showChinese}}" class="translation" bindtap="playChinese">{{pages[index].zh}}</view>
+   <view class="actions">
+     <view bindtap="playAudio">▶ 听英文</view>
+     <view bindtap="playChinese">▶ 听中文</view>
+     <view bindtap="toggleChinese">{{showChinese?'收起译文':'看译文'}}</view>
+   </view>
+ </view>
+ <view wx:else class="reading-tools">
+   <view wx:if="{{fox}}" class="zoom" bindtap="zoom">🔍 放大看</view>
+   <view class="line" bindtap="playAudio">🔊 {{fox ? '听英文' : pages[index].line || (pages[index].url ? '听故事' : '看图讲故事')}}</view>
+ </view>
+ <view wx:if="{{zoomed}}" class="zoom-layer" bindtap="zoom">
+   <image class="zoom-image" mode="aspectFit" src="{{pages[index].url}}"/>
+   <view class="zoom-close">✕ 收起</view>
+ </view>
+ <view class="turn"><button disabled="{{index===0}}" bindtap="flip" data-step="-1">◀ 上一页</button>{{index+1}} / {{pages.length}}<button disabled="{{index+1===pages.length}}" bindtap="flip" data-step="1">下一页 ▶</button></view>
+ <view class="ask" bindtap="ask">🔊 {{pages[index].ask || questions[question]}}</view>
+ <view wx:if="{{!pages[index].ask}}" class="change" bindtap="changeQuestion">🔄 换个问题</view>
+ <view wx:if="{{fox}}" class="credits">Little Fox · {{series}} · © Little Fox · 英文合成朗读</view>
+ <view wx:if="{{source}}" class="credits" user-select="{{true}}">
+   <view>Storybooks Canada · African Storybook</view>
+   <view>文 {{source.credit[0]}}　图 {{source.credit[1]}}</view>
+   <view>英文朗读 {{source.credit[2]}}　中译 {{source.credit[3]}}　中文朗读 {{source.credit[4]}}</view>
+   <text selectable="{{true}}">https://www.storybookscanada.ca/stories/en/{{source.code}}/</text>
+   <view>CC BY · 双语对照排版</view>
+   <text selectable="{{true}}">{{source.license}}</text>
+ </view>
+</view>
+<include src="/utils/egg.wxml"/>
+

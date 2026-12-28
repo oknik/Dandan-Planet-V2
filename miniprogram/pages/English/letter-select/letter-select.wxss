@@ -1,0 +1,8 @@
+@import "../../../utils/shelf.wxss";
+.cards { grid-template-columns:repeat(3,1fr); }
+
+.letter-icon { font-size:clamp(38px,6vh,64px); } .card { font-size:34px; }
+
+@media (min-width:600px) {
+  .letter-icon { font-size:min(8vh,85px); }
+}

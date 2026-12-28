@@ -1,0 +1,6 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="认识数字"><text>认</text><text>识</text><text>数</text><text>字</text><image class="title-art" src="/utils/art/number.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="cards"><view class="card" wx:for="{{imageData}}" wx:key="path" data-path="{{item.path}}" bindtap="onImageTap">{{index}}<view class="dots"><text wx:for="{{index}}" wx:key="index">●</text></view></view></view>
+</view>
+<include src="/utils/egg.wxml"/>

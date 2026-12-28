@@ -1,0 +1,4 @@
+@import "../../../utils/shelf.wxss";
+.cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+
+.card { padding:0; line-height:clamp(48px,8.2vh,82px); }

@@ -1,0 +1,14 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="算一算"><text>算</text><text>一</text><text>算</text><image class="title-art" src="/utils/art/sum.svg" mode="aspectFit" aria-hidden="true"/></view>
+  <view class="lesson">{{num1}} {{operator}} {{num2}} = {{result == null ? '?' : result}}</view>
+  <view class="fruit {{misses === 2 ? 'egg-target' : ''}}">
+    <view><image wx:for="{{num1}}" wx:key="index" class="counter" src="/utils/art/melon.svg" mode="aspectFit" aria-label="西瓜"/></view>
+    <text>{{operator || '?'}}</text>
+    <view><image wx:for="{{num2}}" wx:key="index" class="counter" src="/utils/art/melon.svg" mode="aspectFit" aria-label="西瓜"/></view>
+  </view>
+  <view class="cards"><view class="card {{suggested === index ? 'egg-target' : ''}}" wx:for="{{imageData2}}" wx:key="name" data-index="{{index}}" bindtap="onChoose">{{index}}</view></view>
+  <view class="turn"><button bindtap="onConfirm">{{solved ? '⭐ 答对啦' : '✅ 确定'}}</button><button class="{{solved ? 'egg-target' : ''}}" bindtap="onNext">下一题 ▶</button></view>
+  <view class="turn"><text bindtap="easier">🌱 简单一点</text><text bindtap="chooseRange">🎯 选范围</text></view>
+</view>
+<include src="/utils/egg.wxml"/>

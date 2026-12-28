@@ -1,0 +1,17 @@
+<view class="garden math" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="play-title" aria-label="数学小达人"><text>数</text><text>学</text><text>小</text><text>达</text><text>人</text></view>
+  <view class="games">
+    <navigator wx:for="{{games}}" wx:key="path" url="/pages/math/{{item.path}}"
+      class="entry {{item.color}}" hover-class="pressed">
+      <image class="art" src="/utils/art/{{item.art}}.svg" mode="aspectFit" aria-hidden="true"/>
+      <view class="copy">
+        <view class="name">{{item.name}}</view>
+        <view class="note">{{item.note}}</view>
+      </view>
+      <view class="go" aria-hidden="true"></view>
+    </navigator>
+  </view>
+  <view class="parents" bindtap="basis" aria-role="button">给家长 ⓘ</view>
+</view>
+<include src="/utils/egg.wxml"/>

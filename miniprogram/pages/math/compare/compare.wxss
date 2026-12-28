@@ -1,0 +1,10 @@
+@import "../../../utils/shelf.wxss";
+.fruit { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; font-size:6vw; text-align:center; }
+.fruit view { background:#ffffffaa; border-radius:20px; min-height:90px; padding:12px; font-size:min(6vw,34px); }
+.cards { grid-template-columns:repeat(3,1fr); }
+
+.fruit view { display:flex; justify-content:center; flex-wrap:wrap; align-content:center; padding:6px; font-size:clamp(28px,8vw,50px); }
+.lesson { font-size:clamp(36px,9vw,48px); }
+.turn button { font-size:21px; }
+.turn button:first-child { background:#fff0b8; }
+.turn button:last-child { background:var(--primary); color:var(--on-primary); }

@@ -1,0 +1,14 @@
+<view class="shelf" bindtouchstart="onExplore">
+  <navigation-bar back="{{true}}" background="transparent" color="#203e63"/>
+  <view class="heading">{{character}}　{{pinyinval}}</view>
+  <view class="example" wx:if="{{picture || example}}" bindtap="readExample">
+    <image wx:if="{{picture}}" mode="aspectFit" src="{{picture}}"/>
+    <text>{{example}} 🔊</text>
+  </view>
+  <view class="paper" style="width:{{writerSize}}px;height:{{writerSize}}px">
+    <hanzi-writer-view id="hz" width="{{writerSize}}" height="{{writerSize}}" disable-scroll="{{true}}"/>
+  </view>
+  <view class="turn"><button class="{{guideGlow ? 'egg-target' : ''}}" bindtap="showStrokes">👀 看笔顺</button><button bindtap="playVoice">🔊 听读</button><button bindtap="writeQuiz">✍️ 写一写</button></view>
+  <view wx:if="{{rewardImageVisible}}" class="example" bindtap="hideRewardImage">⭐ 写完啦！</view>
+</view>
+<include src="/utils/egg.wxml"/>

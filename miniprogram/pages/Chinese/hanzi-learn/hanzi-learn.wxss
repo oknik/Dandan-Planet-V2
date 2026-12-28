@@ -1,0 +1,13 @@
+@import "../../../utils/shelf.wxss";
+.paper { background:white; margin:16px auto; border-radius:16px; }
+.example { display:flex; align-items:center; justify-content:center; gap:18px; font-size:22px; margin:12px auto; }
+.example image { width:104px; height:88px; }
+.turn button { padding:0 8px; }
+
+.turn button { font-size:18px; padding:0 6px; }
+@media(max-height:740px) { .example image { height:60px; } .paper { margin:8px auto; } }
+
+@media (min-width:600px) {
+ .example { font-size:34px; }
+ .example image { width:154px; height:135px; }
+}

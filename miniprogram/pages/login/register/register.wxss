@@ -1,0 +1,3 @@
+@import "../../../utils/account.wxss";
+
+@media(max-height:850px) { .brand { height:9vh; } }

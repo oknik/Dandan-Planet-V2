@@ -1,0 +1,74 @@
+<view class="container" bindtouchstart="onExplore">
+    <navigation-bar
+        class="navigation-bar"
+        back="{{true}}"
+        background="transparent"
+        color="#333"
+    ></navigation-bar>
+
+    <view class="title">
+        <image wx:if="{{referenceImage}}" class="title-img" mode="aspectFit" src="{{referenceImage}}"></image>
+        <view class="play-title" aria-label="我是小画家"><text>我</text><text>是</text><text>小</text><text>画</text><text>家</text><image class="title-art" src="/utils/art/draw.svg" mode="aspectFit" aria-hidden="true"/></view>
+    </view>
+
+    <view class="draw-container">
+        <view class="canvas-container" style="width: {{canvasSize}}px; height: {{canvasSize}}px;">
+            <canvas 
+                id="myCanvas" 
+                type="2d" 
+                disable-scroll="{{true}}"
+                style="border: 1px solid #95bcdf; background-color: #ffffff; width: {{canvasSize}}px; height: {{canvasSize}}px;" 
+                bindtouchstart="handleTouchStart" 
+                bindtouchmove="handleTouchMove" 
+                bindtouchend="handleTouchEnd"
+                bindtouchcancel="handleTouchEnd">
+            </canvas>
+        </view>
+
+        <view class="toolbar">
+            <view class="pencil-button" bindtap="toggleEraser" ><image src="/utils/art/{{erasing ? 'pencil' : 'eraser'}}.svg" mode="aspectFit"/>{{erasing ? '画笔' : '橡皮'}}</view>
+            <view class="clear-button" bindtap="clearCanvas" ><image src="/utils/art/clear.svg" mode="aspectFit"/>清空</view>
+            <view class="submit-button {{guideGlow ? 'egg-target' : ''}}" bindtap="submit" ><image src="/utils/art/submit.svg" mode="aspectFit"/>猜一猜</view>
+        </view>
+    </view>
+
+    <view class="palette">
+      <view wx:for="{{palette}}" wx:key="*this" class="swatch {{ink===item ? 'selected' : ''}}" style="background:{{item}}" bindtap="pickInk" data-ink="{{item}}"></view>
+    </view>
+    <view class="ideas"><text bindtap="undo">↶ 撤销</text><text bindtap="inspiration">💡 换个灵感</text><text bindtap="basis">给家长 ⓘ</text></view>
+    <view wx:if="{{idea>=0}}">{{ideas[idea]}}</view>
+    <view wx:if="{{chosen}}" class="art-tools">
+      <block wx:if="{{chosen}}">
+        <view data-action="listen" bindtap="explore">🔊 听听</view>
+        <view wx:if="{{letterLink}}" data-action="write" bindtap="explore">✎ {{letterLink}}</view>
+        <view data-action="count" bindtap="explore">123 数数</view>
+        <view data-action="draw" bindtap="explore">🎨 再画</view>
+      </block>
+    </view>
+    <view wx:if="{{candidates.length}}" class="guess-panel">
+        <text class="guess-title">{{uncertain ? '蛋蛋还没猜到，哪张最像呀？' : '你画的是哪一个呀？'}}</text>
+        <view class="guess-grid">
+            <view class="guess-card" wx:for="{{candidates}}" wx:key="entag" data-index="{{index}}" bindtap="chooseGuess">
+                <image wx:if="{{!reloadImages}}" data-index="{{index}}" binderror="cardFailed" src="{{item.src}}" mode="aspectFit" />
+                <text>{{item.chtag}}</text>
+            </view>
+        </view>
+        <button class="keep-drawing" bindtap="rejectGuess">✎ 都不像，继续画</button>
+    </view>
+    <view wx:else class="learn-container" bindtap="replayVoice">
+        <view class="model-container">
+            <image wx:if="{{!reloadImages}}" binderror="cardFailed" class="question-img" mode="aspectFit" src="{{questionUrl}}"></image>
+        </view>
+
+        <view class="content-container">
+             <view class="chinese-container">
+                <text class="chinese-content">{{ chineseContent }}</text>
+            </view>
+            <view class="english-container">
+                <text class="english-content">{{ englishContent }}</text>
+            </view>
+        </view>
+    </view>
+</view>
+
+<include src="/utils/egg.wxml"/>

@@ -1,0 +1,81 @@
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+} 
+
+
+page { padding-bottom:env(safe-area-inset-bottom); box-sizing:border-box; }
+.egg-anchor { bottom:calc(10px + env(safe-area-inset-bottom)); position:fixed; right:12px; z-index:10001; display:flex; align-items:center; gap:8px; }
+.egg-talk { background:#fffdf6; color:var(--ink); max-width:57vw; font-size:15px; font-weight:600; line-height:1.45; padding:10px 14px; border-radius:19px 19px 4px 19px; box-shadow:0 4px 16px #21394722; }
+.egg-tap { width:52px; height:54px; display:flex; justify-content:center; align-items:center; position:relative; }
+.egg-shell { width:41px; height:46px; border-radius:50% 50% 48% 48% / 62% 62% 38% 38%; background:linear-gradient(145deg,#fffdf4 55%,#ffe2a2); border:2px solid #81442e; box-shadow:0 3px #81442e33; display:flex; justify-content:center; align-items:center; }
+.egg-face { background:#ffca42; width:32px; height:27px; border-radius:50%; margin-top:7px; display:flex; justify-content:center; align-items:center; }
+.egg-face view { width:7px; height:4px; margin-top:5px; border-radius:0 0 9px 9px; background:#67362a; box-shadow:-7px -5px 0 -0.5px #562e24,7px -5px 0 -0.5px #562e24,-11px 0 0 #fa9278,11px 0 0 #fa9278; }
+.egg-mark { position:absolute; right:0; top:0; width:21px; height:21px; border:2px solid white; text-align:center; border-radius:50%; background:var(--primary); color:var(--on-primary); font-size:16px; font-weight:900; line-height:21px; }
+.egg-glow,.egg-good,.egg-demo { animation:eggBop .8s ease-in-out 3; }
+.egg-sleep { transform:rotate(15deg); }
+.egg-tap:active { transform:scale(.93); }
+@keyframes eggBop { 50% { transform:translateY(-5px) rotate(-9deg) scale(1.09); } }
+.egg-target { animation:eggGuide 1s ease-in-out 3; }
+@keyframes eggGuide { 50% { box-shadow:0 0 0 5px #ffbe3c; border-radius:12px; } }
+
+
+.art-retry { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); color:var(--on-primary); background:var(--primary); padding:12px 20px; border-radius:28px; z-index:10100; }
+
+.easier { color:var(--navy); background:#ffffffcc; border-radius:28px; padding:13px 22px; font-size:16px; margin:16px auto; }
+
+.welcome-title { font-size:30px; font-weight:bold; color:var(--navy); margin:20px auto; }
+
+page { --nav-space:max(108px, calc(env(safe-area-inset-top) + 68px)); --egg-space:76px; }
+.play-title { display:flex; justify-content:center; align-items:center; margin:0 auto 16px; font-size:clamp(32px,8.8vw,46px); line-height:1.4; font-weight:1000; }
+.play-title text {
+  display:inline-block; margin:0 2px; color:#52a8d9; transform:rotate(-5deg);
+  text-shadow:-2px 0 white,2px 0 white,0 -2px white,0 2px white,0 4px #a9d5e9;
+}
+.play-title text:nth-child(even) { color:#edb84d; transform:translateY(-3px) rotate(5deg); }
+.play-title text:nth-child(3n) { color:#479acb; transform:rotate(-2deg); }
+
+@media (min-width:600px) {
+  page { --nav-space:136px; --egg-space:100px; }
+  .play-title { font-size:clamp(48px,7vw,64px); margin-bottom:26px; }
+  .egg-anchor { right:22px; bottom:calc(20px + env(safe-area-inset-bottom)); }
+  .egg-tap { transform:scale(1.34); transform-origin:right bottom; }
+  .egg-talk { margin-right:24px; font-size:23px; padding:16px 20px; }
+  .easier { font-size:23px; }
+}
+
+/* Shared illustrated surfaces. Inset outlines keep touch and canvas dimensions intact. */
+page {
+  --ink:#365875;
+  --navy:#30658a;
+  --muted:#516d82;
+  --action:#458ab7;
+  --sun:#fff0b9;
+  --paper:#fffefa;
+  --horizon:linear-gradient(180deg,#c5ebff 0%,#e0f5ff 30%,#fffbe9 68%,#fff2c5 100%);
+  --on-primary:#265779;
+  --primary:linear-gradient(140deg,#c5edff,#96d6fa);
+  --butter:linear-gradient(125deg,#fffdf2,#fff2c2);
+  --ice:linear-gradient(125deg,#f4fcff,#e1f6ff);
+  --sky:linear-gradient(125deg,#f2f8ff,#d5efff);
+  --cloud:linear-gradient(125deg,#fff,#e7f6ff);
+  --vanilla:linear-gradient(125deg,#fffef9,#fff6d7);
+  --rim:inset 0 0 0 3px #fff,0 4px 0 #568cb414,0 9px 18px #568cb409;
+  --lift:0 4px 0 #568cb419,0 9px 18px #568cb409;
+  /* Keep both ends visible on long, scrolling pages. */
+  background:#fff2c5 var(--horizon) center top / 100% 100vh no-repeat fixed;
+  min-height:100vh;
+  color:var(--ink);
+}
+.title-art { width:1.6em; height:1.35em; margin-left:6px; flex:none; }
+.egg-talk { box-shadow:var(--rim); background:var(--paper); }
+.egg-shell { border-color:#513e43; }
+.egg-mark { border:2px solid white; }
+.easier { box-shadow:var(--rim); background:var(--ice); }
+button::after { border:0; }
