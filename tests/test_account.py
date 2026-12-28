@@ -78,7 +78,7 @@ def test_child_rules_cover_required_topics(client):
     assert rules["version"]
     for topic in ("目的", "收集", "期限", "更正", "删除", "保护", "不同意", "投诉"):
         assert topic in text
-    assert 2634155@tongji.edu.cn" in rules["sections"][-1]["body"]
+    assert "2634155@tongji.edu.cn" in rules["sections"][-1]["body"]
     assert "待填写" not in text
     assert "存储地点" not in text
 

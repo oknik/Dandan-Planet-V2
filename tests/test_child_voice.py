@@ -18,7 +18,7 @@ def client(tmp_path):
 def test_child_only_and_cache(tmp_path, monkeypatch):
     used = []
 
-    async def synth(text, voice, target):
+    async def synth(text, voice, target, proxy=None):
         used.append(voice)
         Path(target).write_bytes(b"x" * 800)
 
@@ -44,7 +44,7 @@ def test_offline_never_uses_adult_wav(tmp_path, monkeypatch):
 def test_concurrent_requests_share_synthesis(tmp_path, monkeypatch):
     calls = []
 
-    async def synth(text, voice, target):
+    async def synth(text, voice, target, proxy=None):
         calls.append(text)
         await asyncio.sleep(.02)
         Path(target).write_bytes(b"x" * 800)
