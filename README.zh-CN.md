@@ -22,7 +22,7 @@
 | `miniprogram/` | 微信小程序源码、组件、前端资源和 npm 依赖 |
 | `backend/` | Flask 服务、数据、静态资源和资源生成脚本 |
 | `tests/` | Python 和 JavaScript 回归测试 |
-| `documents/` | 软件需求规格说明书（SRS） |
+| `documents/` | 软件需求规格说明书（SRS），有中文版和英文版 |
 
 在微信开发者工具中打开包含 `project.config.json` 的项目根目录。配置中的 `miniprogramRoot` 指向 `miniprogram/`，小程序内仍使用 `/pages/...` 路由。需要重新安装前端依赖时，在根目录执行 `npm --prefix miniprogram ci`，然后在开发者工具中选择“工具 → 构建 npm”。
 
@@ -63,7 +63,7 @@ python backend/app.py
 
 若要跳过资源导入，可以设置 `$env:DANDAN_SEED_DATA = "0"`。
 
-更多需求细节见 `documents` 目录中的 SRS 文档。
+更多需求细节见 `documents` 目录中的 SRS 文档：[中文版](documents/%E8%9B%8B%E8%9B%8B%E6%98%9F%E7%90%83_SRS.docx)、[英文版](documents/%E8%9B%8B%E8%9B%8B%E6%98%9F%E7%90%83_SRS_EN.docx)。
 
 
 ## 学习时间与探索足迹

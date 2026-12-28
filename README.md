@@ -22,7 +22,7 @@ Dandan Planet is a WeChat mini program for early learning, designed for children
 | `miniprogram/` | Mini program source, components, front-end assets and npm dependencies |
 | `backend/` | Flask service, data, static assets and asset generation scripts |
 | `tests/` | Python and JavaScript regression tests |
-| `documents/` | Software Requirements Specification (SRS), in Chinese |
+| `documents/` | Software Requirements Specification (SRS), in English and Chinese |
 
 In WeChat DevTools, open the project root, which contains `project.config.json`. Its `miniprogramRoot` setting points to `miniprogram/`, and routes inside the mini program still start with `/pages/...`. To reinstall the front-end dependencies, run `npm --prefix miniprogram ci` in the project root, then choose "Tools → Build npm" in DevTools.
 
@@ -63,7 +63,7 @@ python backend/app.py
 
 To skip the import, set `$env:DANDAN_SEED_DATA = "0"`.
 
-For more on the requirements, see the SRS in the `documents` folder.
+For more on the requirements, see the SRS in the `documents` folder: [English](documents/%E8%9B%8B%E8%9B%8B%E6%98%9F%E7%90%83_SRS_EN.docx) or [Chinese](documents/%E8%9B%8B%E8%9B%8B%E6%98%9F%E7%90%83_SRS.docx).
 
 ## Learning time and activity records
 
